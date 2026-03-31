@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>长沙市电子工业学校 · 艺术设计方向学习档案</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --ink-soft: #3d3d3d;
+    --ink-muted: #707070;
+    --paper: #faf8f3;
+    --paper-warm: #f5f0e8;
+    --paper-card: #ffffff;
+    --accent-red: #c0392b;
+    --accent-gold: #b8860b;
+    --accent-teal: #2c6e6a;
+    --accent-navy: #1c3a5e;
+    --rule: #d8d0c0;
+    --tag-art: #7a3e1a;
+    --tag-art-bg: #fdf0e8;
+    --tag-wen: #1a4a7a;
+    --tag-wen-bg: #e8f0fd;
+    --tag-base: #2a5a1a;
+    --tag-base-bg: #e8fde8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  /* ─── HEADER ─── */
+  .masthead {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 56px 0 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      rgba(255,255,255,0.04) 39px,
+      rgba(255,255,255,0.04) 40px
+    );
+  }
+  .masthead-inner { max-width: 900px; margin: 0 auto; padding: 0 28px; position: relative; }
+  .doc-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .masthead h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .masthead-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 32px;
+  }
+  .meta-row {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .meta-pill span { color: #fff; font-weight: 600; }
+
+  /* ─── NAV ─── */
+  .toc-bar {
+    background: var(--ink-soft);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .toc-bar a {
+    display: inline-block;
+    padding: 12px 20px;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 500;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+  .toc-bar a:hover {
+    color: #fff;
+    border-bottom-color: var(--accent-gold);
+  }
+
+  /* ─── LAYOUT ─── */
+  .content { max-width: 900px; margin: 0 auto; padding: 0 28px 80px; }
+
+  /* ─── SECTION ─── */
+  .section {
+    margin-top: 60px;
+    padding-top: 28px;
+    border-top: 2px solid var(--ink);
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .section-tag {
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 3px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .tag-art { background: var(--tag-art-bg); color: var(--tag-art); }
+  .tag-wen { background: var(--tag-wen-bg); color: var(--tag-wen); }
+  .tag-base { background: var(--tag-base-bg); color: var(--tag-base); }
+  .tag-exam {
+    background: #fff3e0;
+    color: #c55a00;
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+
+  /* ─── INFO BOX ─── */
+  .info-box {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--accent-navy);
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    border-radius: 0 6px 6px 0;
+  }
+  .info-box.warn {
+    border-left-color: var(--accent-red);
+    background: #fff5f5;
+  }
+  .info-box.success {
+    border-left-color: var(--accent-teal);
+    background: #f0faf8;
+  }
+  .info-box p { font-size: 14px; color: var(--ink-soft); }
+  .info-box strong { color: var(--ink); }
+
+  /* ─── SCORE GRID ─── */
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .score-card {
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+  }
+  .score-card .label {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .score-card .number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--accent-navy);
+    line-height: 1;
+  }
+  .score-card .unit {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  /* ─── SUBJECT BLOCK ─── */
+  .subject-block {
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .subject-head {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .subject-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .icon-sketch { background: #fff3e0; }
+  .icon-color { background: #fce4ec; }
+  .icon-sketch2 { background: #e8f5e9; }
+  .icon-cn { background: #e3f2fd; }
+  .icon-math { background: #f3e5f5; }
+  .icon-en { background: #e8f5e9; }
+  .icon-pol { background: #fff8e1; }
+  .icon-psy { background: #fce4ec; }
+
+  .subject-head-info h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .subject-head-info p {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .subject-body { padding: 22px 24px; }
+
+  /* ─── EXAM CRITERIA ─── */
+  .criteria-list {
+    list-style: none;
+    margin: 12px 0;
+  }
+  .criteria-list li {
+    padding: 7px 0;
+    padding-left: 16px;
+    border-left: 2px solid var(--rule);
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+    transition: border-color 0.2s;
+  }
+  .criteria-list li:hover { border-left-color: var(--accent-teal); }
+  .grade-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 3px;
+    margin-right: 6px;
+  }
+  .g1 { background: #e8f5e9; color: #1b5e20; }
+  .g2 { background: #e3f2fd; color: #0d47a1; }
+  .g3 { background: #fff3e0; color: #e65100; }
+  .g4 { background: #fce4ec; color: #880e4f; }
+  .g5 { background: #f3e5f5; color: #4a148c; }
+
+  /* ─── RESOURCE CARDS ─── */
+  .resource-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .resource-card {
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 16px;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: all 0.2s;
+  }
+  .resource-card:hover {
+    border-color: var(--accent-teal);
+    background: #f0faf8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  .rc-platform {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+  .rc-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+  .rc-desc {
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+  .rc-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--accent-teal);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    word-break: break-all;
+  }
+  .rc-search-tip {
+    display: inline-block;
+    margin-top: 8px;
+    background: var(--paper-warm);
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 11px;
+    color: var(--ink-muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline { margin-top: 8px; }
+  .tl-item {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .tl-marker {
+    flex-shrink: 0;
+    width: 36px;
+    text-align: center;
+  }
+  .tl-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent-navy);
+    margin: 5px auto 0;
+  }
+  .tl-line {
+    width: 2px;
+    flex: 1;
+    background: var(--rule);
+    margin: 0 auto;
+    min-height: 30px;
+  }
+  .tl-content {
+    flex: 1;
+    padding-bottom: 6px;
+  }
+  .tl-period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-red);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .tl-task {
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .tl-detail {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  /* ─── TABLE ─── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin: 16px 0;
+  }
+  .data-table th {
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.03em;
+  }
+  .data-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-soft);
+    vertical-align: top;
+  }
+  .data-table tr:hover td { background: var(--paper-warm); }
+  .data-table td:first-child { font-weight: 600; color: var(--ink); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    padding: 28px;
+    text-align: center;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 80px;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 24px 0;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 600px) {
+    .score-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .resource-grid { grid-template-columns: 1fr; }
+    .score-card .number { font-size: 1.6rem; }
+    .masthead h1 { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════ MASTHEAD ══════ -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="doc-label">深度研究报告 · 个人学习档案</div>
+    <h1>长沙市电子工业学校<br>艺术设计方向 · 完整学习档案</h1>
+    <p class="masthead-sub">高一下学期起 · 休学居家自学版 · 职教高考（对口升学）备考专用</p>
+    <div class="meta-row">
+      <div class="meta-pill">学校 <span>长沙市电子工业学校</span></div>
+      <div class="meta-pill">年级 <span>高一下学期</span></div>
+      <div class="meta-pill">方向 <span>艺术设计·美术联考</span></div>
+      <div class="meta-pill">目标 <span>湖南职教高考 · 对口升学</span></div>
+      <div class="meta-pill">更新 <span>2026年3月</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════ NAV ══════ -->
+<nav class="toc-bar">
+  <a href="#school">学校体系</a>
+  <a href="#exam">考试结构</a>
+  <a href="#sketch">素描</a>
+  <a href="#color">色彩</a>
+  <a href="#figure">速写</a>
+  <a href="#chinese">语文</a>
+  <a href="#math">数学</a>
+  <a href="#english">英语</a>
+  <a href="#politics">思政·心理</a>
+  <a href="#plan">学习计划</a>
+</nav>
+
+<div class="content">
+
+<!-- ══════ §1 学校体系 ══════ -->
+<section class="section" id="school">
+  <div class="section-header">
+    <span class="section-num">§ 01</span>
+    <h2 class="section-title">学校体系与升学路径</h2>
+  </div>
+
+  <div class="info-box">
+    <p><strong>长沙市电子工业学校</strong>创办于1914年，是长沙市教育局直属公办中职学校，首批国家级重点职业学校、湖南省卓越中等职业学校，位于雨花经济开发区，在校生3000余人，实训室70余间。</p>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>升学班型</th><th>面向</th><th>主要出路</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>⭐ 高考升学班</td>
+        <td>成绩选拔，你所在班型</td>
+        <td>职教高考（对口升学）→ 本科/专科</td>
+      </tr>
+      <tr>
+        <td>升学+预备员工班</td>
+        <td>校企联合培养</td>
+        <td>升学 + 企业定向就业</td>
+      </tr>
+      <tr>
+        <td>3+2 大专直通班</td>
+        <td>直升大专</td>
+        <td>免考直升合作院校大专</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="info-box success">
+    <p><strong>你的路径：</strong>高考升学班 → 湖南省普通高校招生 · 对口升学 · 美术与设计类 → 可报考湖南师范大学、湘潭大学、湖南农业大学、湖南工业大学等60余所本专科院校。</p>
+  </div>
+</section>
+
+<!-- ══════ §2 考试结构 ══════ -->
+<section class="section" id="exam">
+  <div class="section-header">
+    <span class="section-num">§ 02</span>
+    <h2 class="section-title">考试结构与分值</h2>
+    <span class="section-tag tag-exam">核心</span>
+  </div>
+
+  <div class="info-box warn">
+    <p><strong>关键结论：</strong>湖南对口升学美术类考生直接参加<strong>普高美术类统考</strong>，考试内容、标准、时间、考点与普高艺考生完全相同。你的竞争对手是全省所有艺考生。</p>
+  </div>
+
+  <div class="score-grid">
+    <div class="score-card">
+      <div class="label">专业课总分</div>
+      <div class="number">300</div>
+      <div class="unit">素描+色彩+速写 各100分</div>
+    </div>
+    <div class="score-card">
+      <div class="label">文化课（高考）</div>
+      <div class="number">750</div>
+      <div class="unit">语文+数学+英语+综合</div>
+    </div>
+    <div class="score-card">
+      <div class="label">2025年合格线</div>
+      <div class="number">155</div>
+      <div class="unit">专业课满分300分</div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>科目</th><th>考试用纸</th><th>自备工具</th><th>考试时间</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>素描</td><td>八开素描纸（考点提供）</td><td>铅笔、炭笔</td><td>约3小时</td></tr>
+      <tr><td>色彩</td><td>八开水彩纸（考点提供）</td><td>水彩/水粉/丙烯颜料</td><td>约3小时</td></tr>
+      <tr><td>速写（综合能力）</td><td>八开素描纸（考点提供）</td><td>铅笔/炭笔/钢笔/蜡笔/彩铅</td><td>约1小时</td></tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:13px;color:var(--ink-muted);margin-top:8px;">※ 湖南省美术统考通常在每年11月底至12月初进行，以当年省考试院公告为准。</p>
+</section>
+
+<!-- ══════ §3 素描 ══════ -->
+<section class="section" id="sketch">
+  <div class="section-header">
+    <span class="section-num">§ 03</span>
+    <h2 class="section-title">素描</h2>
+    <span class="section-tag tag-art">艺术专业课 · 100分</span>
+  </div>
+
+  <div class="subject-block">
+    <div class="subject-head">
+      <div class="subject-icon icon-sketch">✏️</div>
+      <div class="subject-head-info">
+        <h3>考查目标</h3>
+        <p>造型能力、对形体/结构/空间/黑白/质感/构图的认识与表达</p>
+      </div>
+    </div>
+    <div class="subject-body">
+      <p style="font-size:13.5px;color:var(--ink-soft);margin-bottom:16px;">湖南联考素描题型包括：<strong>头像（根据照片推想/写生）</strong>、<strong>石膏头像素描</strong>、<strong>静物素描组合</strong>等。以头像为主要考点。</p>
+
+      <h4 style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--ink);">官方五等评分标准</h4>
+      <ul class="criteria-list">
+        <li><span class="grade-badge g1">一等</span>形象鲜明，构图完整，比例准确，解剖/透视正确，形体结构关系正确，有深入刻画能力，重点突出，整体感强。</li>
+        <li><span class="grade-badge g2">二等</span>形象特征和动态结构认知到位，造型比较准确，素描关系比较明确，画面整体效果较好。</li>
+        <li><span class="grade-badge g3">三等</span>具备一定造型能力，素描关系基本准确，画面整体效果一般。</li>
+        <li><span class="grade-badge g4">四等</span>能够完成人物形象塑造，但刻画能力较弱，整体效果较差。</li>
+        <li><span class="grade-badge g5">五等</span>不具备基本造型能力，对人物形象特征缺乏基本认识，画面效果差。</li>
+      </ul>
+
+      <hr class="divider">
+      <h4 style="font-size:13px;font-weight:700;margin-bottom:12px;color:var(--ink);">📺 B站学习资源</h4>
+      <div class="resource-grid">
+        <a class="resource-card" href="https://www.bilibili.com/video/BV1es411673g/" target="_blank">
+          <div class="rc-platform">B站 · 公开课</div>
+          <div class="rc-title">中国美术学院公开课《素描教学与赏析》</div>
+          <div class="rc-desc">主讲：吴宪生。权威系统，适合打基础与理解素描逻辑</div>
+          <span class="rc-link">bilibili.com/video/BV1es411673g/</span>
+        </a>
+        <a class="resource-card" href="https://www.bilibili.com/video/BV1Xm4y147TR/" target="_blank">
+          <div class="rc-platform">B站 · 联考导向</div>
+          <div class="rc-title">德谓文化《图型公式法 · 色阶法》</div>
+          <div class="rc-desc">专为美术联考设计的方法论，快速上手头像素描，实操性强</div>
+          <span class="rc-link">bilibili.com/video/BV1Xm4y147TR/</span>
+        </a>
+        <a class="resource-card" href="https://www.bilibili.com/video/BV1gJ411h71F/" target="_blank">
+          <div class="rc-platform">B站 · 搬运</div>
+          <div class="rc-title">Proko《绘画素描基础》中文字幕</div>
+          <div class="rc-desc">美国著名素描教程，讲头部/人体结构，扎实基础首选</div>
+          <span class="rc-link">bilibili.com/video/BV1gJ411h71F/</span>
+        </a>
+        <div class="resource-card">
+          <div class="rc-platform">B站 · 搜索</div>
+          <div class="rc-title">元画艺术（联考头像/静物示范）</div>
+          <div class="rc-desc">专为联考风格训练，大量头像和静物素描示范视频，直接临摹训练用</div>
+          <span class="rc-search-tip">搜索：元画艺术 素描头像</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ §4 色彩 ══════ -->
+<section class="section" id="color">
+  <div class="section-header">
+    <span class="section-num">§ 04</span>
+    <h2 class="section-title">色彩</h2>
+    <span class="section-tag tag-art">艺术专业课 · 100分</span>
+  </div>
+
+  <div class="subject-block">
+    <div class="subject-head">
+      <div class="subject-icon icon-color">🎨</div>
+      <div class="subject-head-info">
+        <h3>考查目标</h3>
+        <p>色彩关系、色调、塑造能力、审美感受；含静物色彩与风景色彩</p>
+      </div>
+    </div>
+    <div class="subject-body">
+      <p style="font-size:13.5px;color:var(--ink-soft);margin-bottom:16px;">湖南历年色彩考题含：<strong>根据黑白照片画色彩风景</strong>、<strong>根据白描作品画色彩静物</strong>、<strong>静物组合色彩写生</strong>（陶罐/玻璃杯/水果/书籍组合等）。</p>
+
+      <h4 style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--ink);">官方五等评分标准</h4>
+      <ul class="criteria-list">
+        <li><span class="grade-badge g1">一等</span>色彩关系准确，色调和谐，色彩丰富，物体刻画深入，有较强的表现和塑造能力，富有美感。</li>
+        <li><span class="grade-badge g2">二等</span>色彩关系比较准确，有一定色彩塑造能力，色彩与形体结合较好，物体刻画较深入。</li>
+        <li><span class="grade-badge g3">三等</span>基本掌握色彩关系，有一定塑造能力，画面整体效果一般。</li>
+        <li><span class="grade-badge g4">四等</span>色彩关系基本正确，塑造能力较弱，整体效果较差。</li>
+        <li><span class="grade-badge g5">五等</span>色彩关系混乱，缺乏基本的色彩认识，画面效果差。</li>
+      </ul>
+
+      <hr class="divider">
+      <h4 style="font-size:13px;font-weight:700;margin-bottom:12px;color:var(--ink);">📺 B站学习资源</h4>
+      <div class="resource-grid">
+        <a class="resource-card" href="https://www.bilibili.com/video/BV1ax411E7tp" target="_blank">
+          <div class="rc-platform">B站 · 系统课</div>
+          <div class="rc-title">色彩应用基础视频教程</div>
+          <div class="rc-desc">系统讲色彩基础原理，适合零基础建立正确色彩认知</div>
+          <span class="rc-link">bilibili.com/video/BV1ax411E7tp</span>
+        </a>
+        <a class="resource-card" href="https://www.bilibili.com/video/BV1Bt411T7YX" target="_blank">
+          <div class="rc-platform">B站 · 设计原理</div>
+          <div class="rc-title">色彩设计原理：解构与运用</div>
+          <div class="rc-desc">深入色调、冷暖关系，提升色彩审美与运用能力</div>
+          <span class="rc-link">bilibili.com/video/BV1Bt411T7YX</span>
+        </a>
+        <a class="resource-card" href="https://www.bilibili.com/video/BV1hV4116769" target="_blank">
+          <div class="rc-platform">B站 · 示范教学</div>
+          <div class="rc-title">爱画画的大雄 · 水粉静物示范系列</div>
+          <div class="rc-desc">10年教学经验，联考静物示范，白罐子/苹果/花卉组合等，直接临摹用</div>
+          <span class="rc-link">bilibili.com/video/BV1hV4116769</span>
+        </a>
+        <div class="resource-card">
+          <div class="rc-platform">B站 · 搜索</div>
+          <div class="rc-title">中央美术学院公开课 · 色彩训练</div>
+          <div class="rc-desc">造型基础之色彩训练，7集全，官方公开课，适合提升色彩理论</div>
+          <span class="rc-search-tip">搜索：中央美术学院 造型基础 色彩训练</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ §5 速写 ══════ -->
+<section class="section" id="figure">
+  <div class="section-header">
+    <span class="section-num">§ 05</span>
+    <h2 class="section-title">速写（综合能力）</h2>
+    <span class="section-tag tag-art">艺术专业课 · 100分</span>
+  </div>
+
+  <div class="subject-block">
+    <div class="subject-head">
+      <div class="subject-icon icon-sketch2">🖊️</div>
+      <div class="subject-head-info">
+        <h3>考查目标</h3>
+        <p>结合《美术鉴赏》进行命题创作；考查动态把握、造型节奏、叙事性构图</p>
+      </div>
+    </div>
+    <div class="subject-body">
+      <p style="font-size:13.5px;color:var(--ink-soft);margin-bottom:16px;">历年题目风格：《聚餐》《街景》《火车站候车图》《工作的人》等场景命题速写。考查人物动态、场景构图、叙事能力，工具多元（铅笔/钢笔/蜡笔/彩铅均可）。</p>
+
+      <div class="info-box">
+        <p><strong>高频考点：</strong>多人场景（2-5人）、有明确动态的日常生活场景、人与环境的空间关系。建议着重练习<strong>单人全身动态速写</strong>和<strong>2人以上场景速写</strong>。</p>
+      </div>
+
+      <hr class="divider">
+      <h4 style="font-size:13px;font-weight:700;margin-bottom:12px;color:var(--ink);">📺 B站学习资源</h4>
+      <div class="resource-grid">
+        <a class="resource-card" href="https://www.bilibili.com/video/BV1L6421u71K/" target="_blank">
+          <div class="rc-platform">B站 · UP主主页</div>
+          <div class="rc-title">畫速寫的Ken（代表作入口）</div>
+          <div class="rc-desc">粉丝24万+，专注速写，涵盖动态速写、形准、节奏感，从此视频进主页查看完整合集</div>
+          <span class="rc-link">bilibili.com/video/BV1L6421u71K/</span>
+        </a>
+        <div class="resource-card">
+          <div class="rc-platform">B站 · 公开课</div>
+          <div class="rc-title">中央美术学院《速写训练与技巧》</div>
+          <div class="rc-desc">主讲：潘世勋/王少伦，官方公开课，人物速写专项，理论+示范</div>
+          <span class="rc-search-tip">搜索：中央美术学院 速写训练与技巧</span>
+        </div>
+        <a class="resource-card" href="https://www.bilibili.com/video/BV1pt411i7ay/" target="_blank">
+          <div class="rc-platform">B站 · 搬运</div>
+          <div class="rc-title">Proko《跟路米斯学画头部》中文字幕</div>
+          <div class="rc-desc">速写头部结构基础，轻量快速，适合补充速写中头部造型能力</div>
+          <span class="rc-link">bilibili.com/video/BV1pt411i7ay/</span>
+        </a>
+        <div class="resource-card">
+          <div class="rc-platform">B站 · 真题</div>
+          <div class="rc-title">湖南美术联考速写真题解析（当年）</div>
+          <div class="rc-desc">每年12月初考后大量解析视频涌现，直接了解题目风格与高分思路</div>
+          <span class="rc-search-tip">搜索：2025 湖南联考 速写 真题</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ §6 语文 ══════ -->
+<section class="section" id="chinese">
+  <div class="section-header">
+    <span class="section-num">§ 06</span>
+    <h2 class="section-title">语文</h2>
+    <span class="section-tag tag-wen">文化主课</span>
+  </div>
+
+  <div class="subject-block">
+    <div class="subject-head">
+      <div class="subject-icon icon-cn">📖</div>
+      <div class="subject-head-info">
+        <h3>高中语文核心内容</h3>
+        <p>现代文阅读 · 文言文 · 古诗词 · 写作 · 语言文字运用</p>
+      </div>
+    </div>
+    <div class="subject-body">
+      <table class="data-table">
+        <thead><tr><th>模块</th><th>核心知识点</th><th>高考占比</th></tr></thead>
+        <tbody>
+          <tr><td>现代文阅读</td><td>论述类/文学类/实用类文本，信息筛选，推断，鉴赏</td><td>约35分</td></tr>
+          <tr><td>古诗词鉴赏</td><td>意象分析，情感把握，表达技巧，炼字</td><td>约9分</td></tr>
+          <tr><td>文言文阅读</td><td>实词虚词，特殊句式，翻译，文意理解</td><td>约20分</td></tr>
+          <tr><td>语言文字运用</td><td>成语，病句，衔接，修辞，图文转换</td><td>约20分</td></tr>
+          <tr><td>写作（作文）</td><td>议论文为主，材料作文，任务驱动型</td><td>60分</td></tr>
+        </tbody>
+      </table>
+
+      <hr class="divider">
+      <h4 style="font-size:13px;font-weight:700;margin-bottom:12px;color:var(--ink);">📺 B站学习资源</h4>
+      <div class="resource-grid">
+        <div class="resource-card">
+          <div class="rc-platform">B站 · UP主主页</div>
+          <div class="rc-title">戴建业（华中师范大学教授）</div>
+          <div class="rc-desc">古诗词、文言文讲解接地气，播放量百万级，高中语文首选。《走进大诗人》系列75集全免费</div>
+          <span class="rc-search-tip">搜索：戴建业 走进大诗人</span>
+        </div>
+        <a class="resource-card" href="https://space.bilibili.com/1360180011" target="_blank">
+          <div class="rc-platform">B站 · UP主主页</div>
+          <div class="rc-title">许子东讲现当代文学</div>
+          <div class="rc-desc">鲁迅/路遥/莫言等课本作家深度讲解，弥补现当代文学知识盲区</div>
+          <span class="rc-link">space.bilibili.com/1360180011</span>
+        </a>
+        <a class="resource-card" href="https://www.bilibili.com/cheese/play/ep10724" target="_blank">
+          <div class="rc-platform">B站 · 付费课</div>
+          <div class="rc-title">钱理群讲鲁迅（北大教授）</div>
+          <div class="rc-desc">国内鲁迅研究泰斗，讲解深刻直白，鲁迅相关考题首选补充材料</div>
+          <span class="rc-link">bilibili.com/cheese/play/ep10724</span>
+        </a>
+        <div class="resource-card">
+          <div class="rc-platform">B站 · UP主</div>
+          <div class="rc-title">董腾语文 / 谢明波语文</div>
+          <div class="rc-desc">高考语文一线名师。董腾适合古诗鉴赏；谢明波有50余个作文素材精讲，适合写作备考</div>
+          <span class="rc-search-tip">搜索：董腾语文 / 谢明波语文</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ §7 数学 ══════ -->
+<section class="section" id="math">
+  <div class="section-header">
+    <span class="section-num">§ 07</span>
+    <h2 class="section-title">数学</h2>
+    <span class="section-tag tag-wen">文化主课</span>
+  </div>
+
+  <div class="subject-block">
+    <div class="subject-head">
+      <div class="subject-icon icon-math">📐</div>
+      <div class="subject-head-info">
+        <h3>高中数学核心内容</h3>
+        <p>函数 · 三角 · 数列 · 立体几何 · 概率统计 · 解析几何 · 导数</p>
+      </div>
+    </div>
+    <div class="subject-body">
+      <table class="data-table">
+        <thead><tr><th>模块</th><th>核心考点</th><th>建议优先级</th></tr></thead>
+        <tbody>
+          <tr><td>函数与导数</td><td>二次/指数/对数函数，导数求解，单调性，极值</td><td>⭐⭐⭐⭐⭐</td></tr>
+          <tr><td>三角函数</td><td>诱导公式，同角变换，正余弦定理，解三角形</td><td>⭐⭐⭐⭐</td></tr>
+          <tr><td>数列</td><td>等差等比数列，通项公式，求和</td><td>⭐⭐⭐⭐</td></tr>
+          <tr><td>概率统计</td><td>古典概型，条件概率，正态分布，频率统计</td><td>⭐⭐⭐</td></tr>
+          <tr><td>立体几何</td><td>空间关系，向量法证明，体积表面积</td><td>⭐⭐⭐</td></tr>
+          <tr><td>解析几何</td><td>直线/圆/椭圆/抛物线方程，位置关系</td><td>⭐⭐⭐⭐</td></tr>
+        </tbody>
+      </table>
+
+      <hr class="divider">
+      <h4 style="font-size:13px;font-weight:700;margin-bottom:12px;color:var(--ink);">📺 B站学习资源</h4>
+      <div class="resource-grid">
+        <a class="resource-card" href="https://space.bilibili.com/14229967" target="_blank">
+          <div class="rc-platform">B站 · UP主主页</div>
+          <div class="rc-title">一数（"一哥"）</div>
+          <div class="rc-desc">中高考数学总结专向，《高中数学基础与解法全集》播放量200万+，知识点清晰精炼</div>
+          <span class="rc-link">space.bilibili.com/14229967</span>
+        </a>
+        <a class="resource-card" href="https://space.bilibili.com/351583506" target="_blank">
+          <div class="rc-platform">B站 · UP主主页</div>
+          <div class="rc-title">数学微课帮（初高中数学）</div>
+          <div class="rc-desc">粉丝100万+，初高中数学系统讲解，视频播放量几十到几百万，适合系统补课</div>
+          <span class="rc-link">space.bilibili.com/351583506</span>
+        </a>
+        <div class="resource-card">
+          <div class="rc-platform">B站 · UP主</div>
+          <div class="rc-title">跟涛哥学数学</div>
+          <div class="rc-desc">适合基础薄弱逆袭，讲课掰碎了讲，风趣幽默，适合跟着从头重新建立数学体系</div>
+          <span class="rc-search-tip">搜索：跟涛哥学数学 高中</span>
+        </div>
+        <div class="resource-card">
+          <div class="rc-platform">B站 · 工具书</div>
+          <div class="rc-title">《解题觉醒·数学》2025逐题讲解（已完结）</div>
+          <div class="rc-desc">配合同名教辅使用，系统刷题，适合进入高二阶段强化训练</div>
+          <span class="rc-link">bilibili.com/video/BV1Zge4eSEmj/</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ §8 英语 ══════ -->
+<section class="section" id="english">
+  <div class="section-header">
+    <span class="section-num">§ 08</span>
+    <h2 class="section-title">英语</h2>
+    <span class="section-tag tag-wen">文化主课</span>
+  </div>
+
+  <div class="subject-block">
+    <div class="subject-head">
+      <div class="subject-icon icon-en">🔤</div>
+      <div class="subject-head-info">
+        <h3>高中英语核心内容</h3>
+        <p>词汇 · 语法 · 阅读理解 · 完形填空 · 听力 · 写作</p>
+      </div>
+    </div>
+    <div class="subject-body">
+      <table class="data-table">
+        <thead><tr><th>模块</th><th>要点</th><th>建议</th></tr></thead>
+        <tbody>
+          <tr><td>词汇积累</td><td>高中3500词，高频词优先</td><td>每日背30词，艾宾浩斯复习</td></tr>
+          <tr><td>阅读理解</td><td>主旨题/推断题/细节题/词义猜测</td><td>每日1-2篇，计时阅读</td></tr>
+          <tr><td>完形填空</td><td>语境理解，词义辨析，逻辑关联</td><td>每日1篇，注重通读全文再填</td></tr>
+          <tr><td>语法填空</td><td>时态/语态/非谓语/从句</td><td>重点复习非谓语动词和从句</td></tr>
+          <tr><td>书面表达</td><td>议论/说明/应用文，衔接词，书信格式</td><td>每周2篇，模仿高分范文</td></tr>
+        </tbody>
+      </table>
+
+      <hr class="divider">
+      <h4 style="font-size:13px;font-weight:700;margin-bottom:12px;color:var(--ink);">📺 B站学习资源</h4>
+      <div class="resource-grid">
+        <a class="resource-card" href="https://www.bilibili.com/video/av79633193" target="_blank">
+          <div class="rc-platform">B站 · 听力</div>
+          <div class="rc-title">精听挑战合集 · 3个月提升听力</div>
+          <div class="rc-desc">系统精听训练课程，适合高考英语听力模块备考</div>
+          <span class="rc-link">bilibili.com/video/av79633193</span>
+        </a>
+        <div class="resource-card">
+          <div class="rc-platform">B站 · UP主</div>
+          <div class="rc-title">Rachel老师（美式英语）</div>
+          <div class="rc-desc">外教系统英语教学，发音标准，适合听力口语提升，内容专业系统</div>
+          <span class="rc-search-tip">搜索：Rachel英语 B站</span>
+        </div>
+        <div class="resource-card">
+          <div class="rc-platform">B站 · 词汇</div>
+          <div class="rc-title">《蝶变词》高中必背英语单词</div>
+          <div class="rc-desc">高清电子版可打印，适合每日背诵训练，与高考词表高度吻合</div>
+          <span class="rc-search-tip">搜索：蝶变词 高中 单词 2025</span>
+        </div>
+        <div class="resource-card">
+          <div class="rc-platform">B站 · 泛听</div>
+          <div class="rc-title">《老友记》全十季 中英双字</div>
+          <div class="rc-desc">看美剧练英语，自然语速，语境记词汇，长期坚持对阅读和写作均有帮助</div>
+          <span class="rc-search-tip">搜索：老友记 中英双字 全集</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ §9 思政·心理 ══════ -->
+<section class="section" id="politics">
+  <div class="section-header">
+    <span class="section-num">§ 09</span>
+    <h2 class="section-title">思想政治 · 心理健康</h2>
+    <span class="section-tag tag-base">公共基础课</span>
+  </div>
+
+  <div class="subject-block">
+    <div class="subject-head">
+      <div class="subject-icon icon-pol">📋</div>
+      <div class="subject-head-info">
+        <h3>思想政治（德育课）</h3>
+        <p>职业生涯规划 · 职业道德与法律 · 经济政治与社会 · 哲学与人生</p>
+      </div>
+    </div>
+    <div class="subject-body">
+      <p style="font-size:13.5px;color:var(--ink-soft);margin-bottom:16px;">中职思想政治按教育部《中等职业学校公共基础课课程标准》执行，分四册，贯穿三年。高考升学班的政治内容向高考方向靠拢，与普高政治有所不同但核心理论重叠。</p>
+      <div class="resource-grid">
+        <div class="resource-card">
+          <div class="rc-platform">B站 · 系统课</div>
+          <div class="rc-title">中职思想政治 全册系统视频</div>
+          <div class="rc-desc">中职版四册完整配套视频，适合梳理整个政治框架</div>
+          <span class="rc-search-tip">搜索：中职思想政治 必修 全册</span>
+        </div>
+        <div class="resource-card">
+          <div class="rc-platform">B站 · 名师</div>
+          <div class="rc-title">罗翔（中国政法大学教授）</div>
+          <div class="rc-desc">法律常识讲解，幽默犀利，适合补充法律相关政治知识（职业道德与法律模块）</div>
+          <span class="rc-search-tip">搜索：罗翔 B站主页</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subject-block" style="margin-top:20px;">
+    <div class="subject-head">
+      <div class="subject-icon icon-psy">🧠</div>
+      <div class="subject-head-info">
+        <h3>心理健康教育</h3>
+        <p>情绪管理 · 学习心理 · 人际关系 · 职业心理 · 自我认知</p>
+      </div>
+    </div>
+    <div class="subject-body">
+      <p style="font-size:13.5px;color:var(--ink-soft);margin-bottom:16px;">心理健康是中职国家规定必修课，共36课时/学期，以体验性活动和案例分析为主，不做硬性考试。自学主要以了解内容框架为目标。</p>
+      <div class="resource-grid">
+        <a class="resource-card" href="http://www.bilibili.com/video/av920083" target="_blank">
+          <div class="rc-platform">B站 · 公开课</div>
+          <div class="rc-title">耶鲁大学公开课：心理学导论</div>
+          <div class="rc-desc">系统了解心理学基础，内容覆盖情绪/认知/人格等模块，对心理健康课内容有延伸帮助</div>
+          <span class="rc-link">bilibili.com/video/av920083</span>
+        </a>
+        <div class="resource-card">
+          <div class="rc-platform">B站 · 系统课</div>
+          <div class="rc-title">中职心理健康课程配套视频</div>
+          <div class="rc-desc">按课本同步，适合补全课程知识框架，尤其是情绪管理、职业规划相关单元</div>
+          <span class="rc-search-tip">搜索：中职心理健康 全册 课程</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ §10 学习计划 ══════ -->
+<section class="section" id="plan">
+  <div class="section-header">
+    <span class="section-num">§ 10</span>
+    <h2 class="section-title">居家自学计划（下午为主）</h2>
+    <span class="section-tag tag-exam">执行方案</span>
+  </div>
+
+  <div class="info-box">
+    <p>以下计划基于<strong>休学居家、下午可学习</strong>的实际情况制定。艺术专业课为核心，文化课为辅，原则是：<strong>艺术课优先训练，文化课保底不拉胯</strong>。</p>
+  </div>
+
+  <h4 style="font-size:13px;font-weight:700;margin:20px 0 14px;color:var(--ink);">📅 每周标准安排（下午）</h4>
+  <table class="data-table">
+    <thead><tr><th>时间</th><th>内容</th><th>时长</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>周一、三</td><td>素描训练</td><td>2-3小时</td><td>交替：头像/静物/几何体</td></tr>
+      <tr><td>周二、四</td><td>色彩训练</td><td>2-3小时</td><td>交替：静物/风景，对照示范临摹</td></tr>
+      <tr><td>周五</td><td>速写训练</td><td>1-2小时</td><td>单人全身动态 × 5张 或 场景速写 × 2张</td></tr>
+      <tr><td>每日早/晚</td><td>文化课（语数英）</td><td>各30-60分钟</td><td>轮换，重点看视频+做配套练习</td></tr>
+      <tr><td>碎片时间</td><td>英语词汇/思政阅读</td><td>15-20分钟</td><td>睡前/饭后，不强求</td></tr>
+    </tbody>
+  </table>
+
+  <h4 style="font-size:13px;font-weight:700;margin:28px 0 14px;color:var(--ink);">📆 三阶段学习路线</h4>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-marker">
+        <div class="tl-dot"></div>
+        <div class="tl-line"></div>
+      </div>
+      <div class="tl-content">
+        <div class="tl-period">阶段一 · 当前至高一结束</div>
+        <div class="tl-task">建立基础 · 打通造型逻辑</div>
+        <div class="tl-detail">艺术：素描从几何体→石膏→头像依次推进；色彩完成色轮/色调基础；速写每日5张单人动态。文化课：语文/数学/英语各找一个UP主，跟完一个模块。不追求速度，追求理解。</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-marker">
+        <div class="tl-dot" style="background:var(--accent-gold)"></div>
+        <div class="tl-line"></div>
+      </div>
+      <div class="tl-content">
+        <div class="tl-period">阶段二 · 高二全年</div>
+        <div class="tl-task">强化专项 · 刷题+真题模拟</div>
+        <div class="tl-detail">艺术：进入联考题型专项训练，大量临摹联考高分作品，注重构图、整体黑白关系、细节刻画。文化课：进入高考真题模拟，语文作文素材积累，数学章节强化。</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-marker">
+        <div class="tl-dot" style="background:var(--accent-red)"></div>
+      </div>
+      <div class="tl-content">
+        <div class="tl-period">阶段三 · 高三（考前半年）</div>
+        <div class="tl-task">冲刺 · 模考 · 查漏补缺</div>
+        <div class="tl-detail">艺术：每周全真模拟考（3小时素描/3小时色彩/1小时速写），对标真题题型，关注湖南本年度真题方向。文化课：刷真题卷，弱项集中突破。11-12月专注联考冲刺。</div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <div class="info-box success">
+    <p><strong>一个最重要的提醒：</strong>你参加的是湖南省全省统一美术联考，与普高艺考生同台竞技。专业课155分合格线不高，但冲高分需要大量练习。<strong>每画完一张作品，拍照保存，定期复盘进步。</strong>休学期间独立自学，坚持最重要。</p>
+  </div>
+</section>
+
+</div><!-- end .content -->
+
+<footer>
+  CHANGSHA DIANZI YIYE XUEXIAO · 深度研究报告 · 2026.03 · 基于公开教育信息整理，以学校实际课程安排为准
+</footer>
+
+</body>
+</html>
